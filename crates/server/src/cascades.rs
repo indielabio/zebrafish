@@ -10,7 +10,7 @@ use std::path::Path;
 use include_dir::{Dir, include_dir};
 use serde_json::json;
 use zebrafish_core::cascade::CascadeLibrary;
-use zebrafish_core::{CascadeOutcome, RequestCtx, World};
+use zebrafish_core::{CardOutcome, CascadeOutcome, RequestCtx, World};
 
 use crate::error::{ApiResult, StripeError};
 use crate::resource::resource_missing;
@@ -43,16 +43,20 @@ pub fn load(override_dir: Option<&Path>) -> zebrafish_core::Result<CascadeLibrar
 
 /// Fire the `checkout.complete` trigger for a session (spec §7.1).
 ///
-/// No route calls this until the hosted checkout page lands in WS-G; it is
-/// the wiring (#32), exercised directly by tests. A confirm without a
-/// packaged fixture is unservable, so `None` is an error here — unlike the
-/// best-effort crud triggers.
+/// The resolved card `outcome` rides in the context as `card.*` so fixtures can
+/// select on `card.outcome` (the success path completes the session; the
+/// decline path records a failed payment), mirroring the renewal scheduler at
+/// `advance.rs`. The hosted checkout page (#69) and the headless
+/// `/_config/checkout/{id}/complete` hook (#70) both drive this. A confirm
+/// without a packaged fixture is unservable, so `None` is an error here —
+/// unlike the best-effort crud triggers.
 // StripeError is the established WS-B error model, built once per request —
 // not worth boxing (same rationale as the Resource trait's allow).
 #[allow(clippy::result_large_err)]
 pub fn complete_checkout(
     world: &mut World,
     session_id: &str,
+    outcome: &CardOutcome,
     req: &RequestCtx,
 ) -> ApiResult<CascadeOutcome> {
     let session = world
@@ -61,7 +65,11 @@ pub fn complete_checkout(
         .ok_or_else(|| resource_missing("checkout.session", session_id))?;
 
     world
-        .run_trigger("checkout.complete", json!({ "session": session }), req)?
+        .run_trigger(
+            "checkout.complete",
+            json!({ "session": session, "card": outcome.to_context() }),
+            req,
+        )?
         .ok_or_else(|| {
             StripeError::api_error(
                 "no checkout.complete cascade fixture is packaged — cannot complete \

@@ -1,0 +1,68 @@
+{
+  "id": "checkout.complete.card_success",
+  "trigger": "checkout.complete",
+  "when": { "session.mode": "payment", "card.outcome": "success" },
+  "recorded": { "source": "hand-built", "stripe_api_version": "2026-05-27.dahlia" },
+  "steps": [
+    {
+      "op": "create",
+      "type": "payment_intent",
+      "bind": "pi",
+      "state": {
+        "id": "{{id:pi}}",
+        "object": "payment_intent",
+        "created": "{{now}}",
+        "amount": "{{session.amount_total}}",
+        "amount_received": "{{session.amount_total}}",
+        "currency": "{{session.currency}}",
+        "customer": "{{session.customer}}",
+        "latest_charge": null,
+        "last_payment_error": null,
+        "status": "succeeded",
+        "livemode": false,
+        "metadata": {}
+      }
+    },
+    {
+      "op": "create",
+      "type": "charge",
+      "bind": "charge",
+      "state": {
+        "id": "{{id:ch}}",
+        "object": "charge",
+        "created": "{{now}}",
+        "amount": "{{session.amount_total}}",
+        "amount_captured": "{{session.amount_total}}",
+        "amount_refunded": 0,
+        "currency": "{{session.currency}}",
+        "customer": "{{session.customer}}",
+        "payment_intent": "{{pi.id}}",
+        "captured": true,
+        "paid": true,
+        "refunded": false,
+        "failure_code": null,
+        "failure_message": null,
+        "status": "succeeded",
+        "livemode": false,
+        "metadata": {}
+      }
+    },
+    {
+      "op": "update",
+      "object": "pi",
+      "set": {
+        "latest_charge": "{{charge.id}}"
+      }
+    },
+    {
+      "op": "update",
+      "object": "session",
+      "set": {
+        "status": "complete",
+        "payment_status": "paid",
+        "payment_intent": "{{pi.id}}"
+      }
+    },
+    { "op": "emit", "event": "checkout.session.completed", "object": "session" }
+  ]
+}

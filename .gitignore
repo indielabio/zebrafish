@@ -18,6 +18,7 @@ node_modules/
 e2e/node_modules/
 e2e/test-results/
 e2e/playwright-report/
+e2e/.server.json
 
 # Env / secrets
 .env

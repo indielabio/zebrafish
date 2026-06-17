@@ -3,8 +3,8 @@
 //! Hosts the axum HTTP API, the Stripe form-encoding parser, the error model,
 //! the auth shim, response headers, idempotency, list/expand plumbing, the v1
 //! [`resource`] registry, the `/_config` control plane, signed [`webhooks`]
-//! delivery, and the [`chaos`] engine (spec §5, §6.2, §8, §9, §12). The
-//! checkout page lands with WS-G.
+//! delivery, the [`chaos`] engine (spec §5, §6.2, §8, §9, §12), and the
+//! browser-facing fake hosted [`checkout`] page + confirm flow (spec §10).
 
 // Stripe objects are wide: the bigger `json!` literals in `resources/` blow
 // the default macro recursion limit.
@@ -13,6 +13,7 @@
 pub mod auth;
 pub mod cascades;
 pub mod chaos;
+pub mod checkout;
 pub mod config;
 pub mod error;
 pub mod expand;
@@ -55,9 +56,12 @@ pub fn app(state: AppState) -> Router {
         ))
         .layer(middleware::from_fn(require_auth));
 
+    // `/checkout/*` is browser-facing HTML on the outer router: no auth/chaos
+    // layer wraps it (a real browser carries no `sk_test_*` key).
     Router::new()
         .nest("/v1", v1)
         .nest("/_config", config::router())
+        .nest("/checkout", checkout::router())
         .layer(middleware::from_fn_with_state(state.clone(), stamp_headers))
         .with_state(state)
 }

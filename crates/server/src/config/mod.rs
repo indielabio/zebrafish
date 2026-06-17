@@ -5,6 +5,7 @@
 //! (spec §11).
 
 mod chaos;
+mod checkout;
 mod clock;
 pub mod coverage;
 mod deliveries;
@@ -23,6 +24,7 @@ pub fn router() -> Router<AppState> {
     Router::new()
         .route("/clock", get(clock::get_clock))
         .route("/clock/advance", post(clock::advance_clock))
+        .route("/checkout/{id}/complete", post(checkout::complete))
         .route("/coverage", get(coverage::coverage))
         .route("/data", delete(reset::flush_data))
         .route("/reset", post(reset::reset))

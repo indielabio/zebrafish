@@ -213,7 +213,13 @@ async fn complete_checkout_runs_the_fixture_in_process() {
 
     let outcome = {
         let mut world = state.world();
-        complete_checkout(&mut world, session_id, &RequestCtx::default()).unwrap()
+        complete_checkout(
+            &mut world,
+            session_id,
+            &zebrafish_core::CardOutcome::Success,
+            &RequestCtx::default(),
+        )
+        .unwrap()
     };
     assert_eq!(outcome.fixture_id, "test.checkout.complete");
     assert_eq!(outcome.events[0].type_, "checkout.session.completed");
@@ -230,7 +236,13 @@ async fn complete_checkout_runs_the_fixture_in_process() {
 
     // Unknown session → Stripe-shaped 404.
     let mut world = state.world();
-    let err = complete_checkout(&mut world, "cs_missing", &RequestCtx::default()).unwrap_err();
+    let err = complete_checkout(
+        &mut world,
+        "cs_missing",
+        &zebrafish_core::CardOutcome::Success,
+        &RequestCtx::default(),
+    )
+    .unwrap_err();
     assert_eq!(err.status, axum::http::StatusCode::NOT_FOUND);
 }
 
