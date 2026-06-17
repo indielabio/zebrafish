@@ -22,4 +22,5 @@ Stripe-compatible surface implemented by zebrafish, pinned to API version `2026-
 
 ## Cascade fixtures
 
-None packaged yet (cascade fixtures land in WS-E).
+- `checkout.complete.card_declined`
+- `checkout.complete.card_success`

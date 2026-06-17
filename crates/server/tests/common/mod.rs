@@ -47,6 +47,15 @@ pub fn core_fixtures_dir() -> &'static std::path::Path {
     ))
 }
 
+/// The shipped packaged cascade fixtures (`fixtures/cascades/`) — what the real
+/// binary embeds, used to exercise the hosted-checkout flow over HTTP (WS-G).
+pub fn packaged_fixtures_dir() -> &'static std::path::Path {
+    std::path::Path::new(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../fixtures/cascades"
+    ))
+}
+
 /// A server with the clock parked at [`FIXED_CLOCK`] and the RNG restarted
 /// from seed 42, so every response byte is reproducible.
 pub async fn deterministic_server() -> TestServer {
