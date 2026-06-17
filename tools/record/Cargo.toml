@@ -1,0 +1,30 @@
+[package]
+name = "record"
+description = "Captures a real Stripe test-mode cascade and sanitizes it into a draft *.cascade.json (WS-E, spec §7.4)."
+publish = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "record"
+path = "src/main.rs"
+
+[dependencies]
+# Explicit version (in lockstep with workspace.package.version) so the path
+# dependency reads as pinned, not wildcard, to cargo-deny.
+zebrafish-core = { path = "../../crates/core", version = "0.0.0" }
+serde_json = "1"
+clap = { version = "4", features = ["derive", "env"] }
+# Unlike the shipped server (local-http only), this dev tool talks to the real
+# https://api.stripe.com, so it needs a TLS stack. rustls with the OS trust
+# store (not the bundled webpki-roots) keeps the license set within the project
+# allow-list. It is never shipped, so the binary-size budget does not apply.
+reqwest = { version = "0.12", features = ["blocking", "json", "rustls-tls-native-roots"], default-features = false }
+# Validate the emitted draft against fixtures/cascade.schema.json before writing.
+jsonschema = { version = "0.46.5", default-features = false, features = ["resolve-file"] }
+
+[lints]
+workspace = true
