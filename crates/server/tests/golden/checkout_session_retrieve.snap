@@ -39,10 +39,12 @@ expression: fetched
   "discounts": [],
   "expires_at": 1700086400,
   "id": "cs_test_chX0U98Xrgqx8DqgFOZcTAkjfLShFpuvLSLP4AHVNE5vSYH1oZGZQNTw",
+  "integration_identifier": null,
   "invoice": null,
   "invoice_creation": null,
   "livemode": false,
   "locale": null,
+  "managed_payments": null,
   "metadata": {},
   "mode": "subscription",
   "object": "checkout.session",
@@ -75,7 +77,7 @@ expression: fetched
     "amount_shipping": 0,
     "amount_tax": 0
   },
-  "ui_mode": "hosted",
+  "ui_mode": "hosted_page",
   "url": "http://localhost:4242/checkout/cs_test_chX0U98Xrgqx8DqgFOZcTAkjfLShFpuvLSLP4AHVNE5vSYH1oZGZQNTw",
   "wallet_options": null
 }

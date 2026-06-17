@@ -3,7 +3,7 @@ source: crates/server/tests/golden_resources.rs
 expression: created
 ---
 {
-  "api_version": "2025-12-30",
+  "api_version": "2026-05-27.dahlia",
   "created": 1700000000,
   "data": {
     "object": {

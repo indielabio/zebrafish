@@ -16,6 +16,7 @@ expression: fetched
     "flexible": null,
     "type": "classic"
   },
+  "billing_schedules": [],
   "billing_thresholds": null,
   "cancel_at": null,
   "cancel_at_period_end": false,
@@ -114,6 +115,7 @@ expression: fetched
   },
   "latest_invoice": null,
   "livemode": false,
+  "managed_payments": null,
   "metadata": {},
   "next_pending_invoice_item_invoice": null,
   "object": "subscription",

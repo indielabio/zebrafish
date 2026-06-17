@@ -27,6 +27,7 @@ expression: fetched
   "last_payment_error": null,
   "latest_charge": null,
   "livemode": false,
+  "managed_payments": null,
   "metadata": {},
   "next_action": null,
   "object": "payment_intent",

@@ -21,7 +21,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/stripe/stripe-go/v82/webhook"
+	"github.com/stripe/stripe-go/v86/webhook"
 )
 
 type delivery struct {
@@ -120,12 +120,11 @@ func main() {
 	case <-time.After(15 * time.Second):
 		fatalf("timed out waiting for the webhook delivery")
 	}
-	// IgnoreAPIVersionMismatch skips only the SDK's api_version equality
-	// check (zebrafish's pin won't match whatever version this SDK release
-	// pins) — the HMAC signature itself is still fully verified, which is
-	// what this job gates on.
-	event, err := webhook.ConstructEventWithOptions(got.body, got.signature, reg.Secret,
-		webhook.ConstructEventOptions{IgnoreAPIVersionMismatch: true})
+	// Plain ConstructEvent enforces both the HMAC signature AND the api_version
+	// equality check: zebrafish's STRIPE_API_VERSION (2026-05-27.dahlia) is the
+	// real version stripe-go v86 pins, so the strict check passes with no
+	// override — exactly what an app using stripe-go would experience.
+	event, err := webhook.ConstructEvent(got.body, got.signature, reg.Secret)
 	if err != nil {
 		fatalf("stripe-go rejected the signature: %v", err)
 	}
