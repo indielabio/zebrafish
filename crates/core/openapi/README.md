@@ -7,18 +7,21 @@ required properties enforced.
 
 | | |
 | --- | --- |
-| Source | <https://raw.githubusercontent.com/stripe/openapi/v2153/openapi/spec3.sdk.json> |
-| Upstream tag | `v2153` |
-| `info.version` | `2025-12-15.clover` |
-| Retrieved | 2026-06-10 |
+| Source | <https://raw.githubusercontent.com/stripe/openapi/v2315/openapi/spec3.sdk.json> |
+| Upstream tag | `v2315` |
+| `info.version` | `2026-05-27.dahlia` |
+| Retrieved | 2026-06-16 |
 
-## Why `2025-12-15.clover` for the `2025-12-30` pin
+## Keeping the pin and this document in sync
 
-zebrafish pins `STRIPE_API_VERSION = "2025-12-30"` (spec §3). Stripe shipped no
-API version dated exactly 2025-12-30 — upstream releases jump from
-`2025-12-15.clover` (tag `v2153`) to `2026-01-28.clover` (tag `v2154`) — so this
-file vendors the version that was *in effect* on the pin date. Do not re-vendor
-from `master`; later documents describe a different API version.
+`info.version` here MUST equal `STRIPE_API_VERSION` in `crates/core/src/lib.rs`.
+That version is a real, published Stripe version (`2026-05-27.dahlia`) — the same
+one pinned by stripe-go v86 and stripe-node v22 — so the CI SDK verifiers in
+`ci/sdk-verifiers/` accept zebrafish webhooks without an api-version-mismatch
+override. To bump: pick the `stripe/openapi` tag whose `info.version` is the
+target version, re-vendor `spec3.sdk.json` from it, update the table above, set
+`STRIPE_API_VERSION`, and bump the SDK verifier pins to majors that pin the same
+version.
 
 No build-script codegen consumes this file (spec §3 permits hand-rolled
 `serde_json` shapes for v1); it is read only by tests and tooling.

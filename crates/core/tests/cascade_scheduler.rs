@@ -143,7 +143,7 @@ fn a_cascade_that_does_not_advance_the_schedule_is_an_error() {
     let lazy = json!({
         "id": "test.renew.lazy",
         "trigger": "subscription.renew",
-        "recorded": { "source": "hand-built", "stripe_api_version": "2025-12-30" },
+        "recorded": { "source": "hand-built", "stripe_api_version": "2026-05-27.dahlia" },
         "steps": [ { "op": "emit", "event": "invoice.paid", "object": "subscription" } ],
     })
     .to_string();

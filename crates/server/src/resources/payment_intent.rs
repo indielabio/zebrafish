@@ -97,6 +97,7 @@ impl Resource for PaymentIntent {
             "last_payment_error": null,
             "latest_charge": null,
             "livemode": false,
+            "managed_payments": null,
             "metadata": metadata_of(body),
             "next_action": null,
             "on_behalf_of": null,

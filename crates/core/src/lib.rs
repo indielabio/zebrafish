@@ -32,9 +32,12 @@ pub use world::{AdvanceReport, CascadeOutcome, World};
 /// The single Stripe API version this build is pinned to and stamps into every
 /// event's `api_version` field. See spec §3.
 ///
-/// The matching `stripe/openapi` document is vendored at `openapi/spec3.sdk.json`
-/// (see `openapi/README.md` for the exact upstream pin).
-pub const STRIPE_API_VERSION: &str = "2025-12-30";
+/// This is a real, published Stripe API version (`stripe/openapi` tag `v2315`),
+/// so strict SDK verifiers — e.g. stripe-go's `webhook.ConstructEvent`, which
+/// rejects events whose `api_version` does not match the SDK's own pin — accept
+/// zebrafish webhooks without workarounds. The matching `stripe/openapi`
+/// document is vendored at `openapi/spec3.sdk.json` (see `openapi/README.md`).
+pub const STRIPE_API_VERSION: &str = "2026-05-27.dahlia";
 
 #[cfg(test)]
 mod tests {

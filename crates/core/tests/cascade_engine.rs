@@ -130,7 +130,7 @@ fn failed_step_leaves_nothing_behind() {
     let broken = json!({
         "id": "test.broken",
         "trigger": "subscription.renew",
-        "recorded": { "source": "hand-built", "stripe_api_version": "2025-12-30" },
+        "recorded": { "source": "hand-built", "stripe_api_version": "2026-05-27.dahlia" },
         "steps": [
             { "op": "create", "type": "invoice", "bind": "invoice",
               "state": { "id": "{{id:in}}", "object": "invoice", "created": "{{now}}" } },

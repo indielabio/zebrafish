@@ -1,7 +1,7 @@
 {
   "id": "test.renew.ambiguous_a",
   "trigger": "subscription.renew",
-  "recorded": { "source": "hand-built", "stripe_api_version": "2025-12-30" },
+  "recorded": { "source": "hand-built", "stripe_api_version": "2026-05-27.dahlia" },
   "steps": [
     { "op": "emit", "event": "invoice.paid", "object": "subscription" }
   ]

@@ -2,7 +2,7 @@
   "id": "test.checkout.complete",
   "trigger": "checkout.complete",
   "when": { "session.mode": "payment" },
-  "recorded": { "source": "hand-built", "stripe_api_version": "2025-12-30" },
+  "recorded": { "source": "hand-built", "stripe_api_version": "2026-05-27.dahlia" },
   "steps": [
     {
       "op": "create",
