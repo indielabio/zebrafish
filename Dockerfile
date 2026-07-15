@@ -8,7 +8,7 @@
 # Result: a static musl binary on `scratch`, target < 15 MB.
 
 # ---- builder -------------------------------------------------------------
-FROM rust:1.96-bookworm AS builder
+FROM rust:1.97-bookworm AS builder
 
 # musl-tools provides musl-gcc, needed once C deps land (rusqlite bundled, WS-A).
 # Pure-Rust builds use rustc's self-contained musl linking and don't need it yet,
